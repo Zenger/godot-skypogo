@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://ctjkoko75o277"]
+
+[ext_resource type="Script" uid="uid://2l6m251ykped" path="res://Scenes/Spawner/Spawner.gd" id="1_v83ff"]
+[ext_resource type="PackedScene" uid="uid://m8cx48vfskd0" path="res://Scenes/Platform/PlatformA.tscn" id="2_v83ff"]
+
+[node name="Spawner" type="Node"]
+script = ExtResource("1_v83ff")
+
+[node name="PlatformA" parent="." instance=ExtResource("2_v83ff")]

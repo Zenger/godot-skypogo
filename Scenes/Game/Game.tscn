@@ -1,0 +1,57 @@
+[gd_scene load_steps=12 format=3 uid="uid://15dt42qadnxb"]
+
+[ext_resource type="Texture2D" uid="uid://fn2tcltdvyo5" path="res://Assets/Images/free_-_skybox_cliffside_0.hdr" id="1_rdw05"]
+[ext_resource type="Script" uid="uid://b1k2t4ug7dc2n" path="res://Scenes/Game/Game.gd" id="1_y3kpf"]
+[ext_resource type="PackedScene" uid="uid://ctjkoko75o277" path="res://Scenes/Spawner/Spawner.tscn" id="3_ln2h6"]
+[ext_resource type="PackedScene" uid="uid://dtdsmpih8i8i3" path="res://Scenes/Player/Player.tscn" id="3_xbxml"]
+[ext_resource type="PackedScene" uid="uid://bcrcrc0dug7mc" path="res://Scenes/Camera/PlayerCam.tscn" id="4_ln2h6"]
+[ext_resource type="AudioStream" uid="uid://chk4scnu83say" path="res://Assets/Audio/Arroz Con Pollo.mp3" id="6_3k6gv"]
+[ext_resource type="PackedScene" uid="uid://ccn0rvovpmbw1" path="res://Scenes/Hud/Hud.tscn" id="7_1q8bt"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_gwu2e"]
+panorama = ExtResource("1_rdw05")
+energy_multiplier = 1.3
+
+[sub_resource type="Sky" id="Sky_iukft"]
+sky_material = SubResource("PanoramaSkyMaterial_gwu2e")
+
+[sub_resource type="Environment" id="Environment_gl6un"]
+background_mode = 2
+sky = SubResource("Sky_iukft")
+sky_rotation = Vector3(0, -0.4660029, 0)
+tonemap_mode = 2
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_3k6gv"]
+
+[node name="Game" type="Node"]
+script = ExtResource("1_y3kpf")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_gl6un")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." instance=ExtResource("3_xbxml")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8645504, 0)
+
+[node name="Spawner" parent="." instance=ExtResource("3_ln2h6")]
+
+[node name="PlayerCam" parent="." instance=ExtResource("4_ln2h6")]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 8, 5.5)
+
+[node name="Floor" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -50, 0)
+shape = SubResource("WorldBoundaryShape3D_3k6gv")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_3k6gv")
+volume_db = -18.0
+autoplay = true
+
+[node name="Hud" parent="." instance=ExtResource("7_1q8bt")]
+
+[connection signal="body_entered" from="Floor" to="." method="_on_floor_body_entered"]
